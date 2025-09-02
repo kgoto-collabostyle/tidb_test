@@ -1,0 +1,24 @@
+version: "3.8"
+
+services:
+  mysql:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mysql-test
+    environment:
+      - DB_NAME=test
+      - DB_USER=root
+      - DB_HOST=127.0.0.1
+      - DB_PORT=3306
+      - DB_PASSWORD=password
+    ports:
+      - "3306:3306"
+    networks:
+      - mysql-net
+    volumes:
+      - ./data:/docker-entrypoint-initdb.d:ro
+
+networks:
+  mysql-net:
+    driver: bridge

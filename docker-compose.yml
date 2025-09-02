@@ -1,0 +1,27 @@
+services:
+  tiup-playground:
+    extends:
+      file: ./src/infra/db/tidb/docker-compose.yml
+      service: tiup-playground
+  mysql:
+    extends:
+      file: ./src/infra/db/mysql/docker-compose.yml
+      service: mysql
+  # api:
+  #   extends:
+  #     file: ./src/www/api/docker-compose.yml
+  #     service: api
+  #   depends_on:
+  #     - tiup-playground
+  # web:
+  #   extends:
+  #     file: ./src/www/web/docker-compose.yml
+  #     service: web
+
+networks:
+  tidb-net:
+    name: tidb-net
+    driver: bridge
+  mysql-net:
+    name: mysql-net
+    driver: bridge

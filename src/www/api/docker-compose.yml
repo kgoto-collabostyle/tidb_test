@@ -1,0 +1,26 @@
+services:
+  api:
+    build:
+      context: .                 # ← ここは “このファイルの場所(=src/www/api)” を基準に .
+      dockerfile: Dockerfile
+    env_file:
+      - ../../../.env.api
+
+    container_name: ubuntu-dev-container
+    # 対話的なターミナルセッションを有効にする
+    stdin_open: true
+    tty: true
+    ports:
+      - "8000:8000"
+    depends_on:
+      - tiup-playground
+    volumes:
+      - .:/app
+      - /app/node_modules
+    # command: python manage.py runserver 0.0.0.0:8000
+    networks:
+      - tidb-net
+
+networks:
+  tidb-net:
+    external: true

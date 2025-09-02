@@ -1,0 +1,21 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /app
+    ports:
+      - "3000:3000"
+    env_file:
+      - ../../../.env.web
+    # depends_on:
+    #   - api
+    volumes:
+      - ./app:/app
+    command: >
+      sh -lc "
+        if [ -f package-lock.json ]; then npm ci; else npm install; fi
+        && npm run start:dev
+      "
+    networks:
+      - tidb-net

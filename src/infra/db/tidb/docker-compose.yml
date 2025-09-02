@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  tiup-playground:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tidb-test
+    environment:
+      - DB_NAME=test
+      - DB_USER=root
+      - DB_HOST=127.0.0.1
+      - DB_PORT=4000
+      - DB_PASSWORD=password
+    ports:
+      - "4000:4000"
+      - "2379:2379"
+    networks:
+      - tidb-net
+    volumes:
+      - ./data:/docker-entrypoint-initdb.d:ro
+
+networks:
+  tidb-net:
+    driver: bridge
