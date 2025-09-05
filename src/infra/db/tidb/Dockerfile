@@ -4,9 +4,10 @@ ENV DEBIAN_FRONTEND=noninteractive \
     TZ=Asia/Tokyo
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    sysbench \
     curl gnupg2 ca-certificates lsb-release bash sudo ssh \
     mariadb-client tzdata \
- && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/*
 
 RUN curl --proto '=https' --tlsv1.2 -sSf https://tiup-mirrors.pingcap.com/install.sh | sh && \
     export PATH=/root/.tiup/bin:$PATH && \
@@ -24,6 +25,8 @@ ENV TIDB_VERSION=v7.1.1 \
     DB_PORT=4000 \
     DB_USER=root \
     DB_NAME=test
+
+ENV PATH="/root/.tiup/bin:${PATH}"
 
 EXPOSE 4000 2379 3000
 

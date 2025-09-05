@@ -18,7 +18,9 @@ services:
     networks:
       - tidb-net
     volumes:
-      - ./data:/docker-entrypoint-initdb.d:ro
+      - ./data:/data
+      - ./topology.toml:/topology.toml
+      - ./lightning.toml:/lightning.toml
 
 networks:
   tidb-net:

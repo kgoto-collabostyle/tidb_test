@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-export PATH="/root/.tiup/bin:${PATH}"
-
 # 1) TiDB playground をバックグラウンド起動
 echo "[db] starting tiup playground ${TIDB_VERSION} ..."
-tiup playground "${TIDB_VERSION}" --host "${TIDB_HOST}" --tag "${TIDB_TAG}" &
+tiup install cluster
+tiup playground "${TIDB_VERSION}" --host "${TIDB_HOST}" --tag "${TIDB_TAG}"  &
 PLAY_PID=$!
 
 # 2) SQLポート待機（mysqladmin ping / ポートが開くまで）
@@ -39,7 +38,10 @@ if [ -d "${INIT_DIR}" ]; then
     esac
   done
 fi
-
-echo "[db] init done. following playground ..."
-# 5) playground をフォアグラウンド化（終了待ち）
+# tiup playground scale-out --kv 5
+echo "[db] init done. following playground ... ${PLAY_PID}"
 wait "${PLAY_PID}"
+
+tiup install tidb-lightning
+
+

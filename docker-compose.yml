@@ -3,10 +3,10 @@ services:
     extends:
       file: ./src/infra/db/tidb/docker-compose.yml
       service: tiup-playground
-  mysql:
-    extends:
-      file: ./src/infra/db/mysql/docker-compose.yml
-      service: mysql
+  # mysql:
+  #   extends:
+  #     file: ./src/infra/db/mysql/docker-compose.yml
+  #     service: mysql
   # api:
   #   extends:
   #     file: ./src/www/api/docker-compose.yml

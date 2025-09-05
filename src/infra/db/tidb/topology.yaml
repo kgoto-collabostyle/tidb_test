@@ -1,0 +1,31 @@
+# topology.yaml
+global:
+  user: root
+  ssh_port: 22
+  deploy_dir: /tidb-deploy
+  data_dir: /tidb-data
+
+pd_servers:
+  - host: 127.0.0.1
+    name: "pd-1"
+    client_port: 2379
+    peer_port: 2380
+
+tikv_servers:
+  - host: 127.0.0.1
+    port: 20160
+    status_port: 20180
+
+tidb_servers:
+  - host: 127.0.0.1
+    port: 4000
+    status_port: 10080
+
+monitoring_servers:
+  - host: 127.0.0.1
+
+grafana_servers:
+  - host: 127.0.0.1
+
+alertmanager_servers:
+  - host: 127.0.0.1

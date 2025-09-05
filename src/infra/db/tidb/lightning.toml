@@ -1,0 +1,18 @@
+[lightning]
+status-addr = ":8289"
+level = "info"
+
+[tikv-importer]
+backend = "local"
+sorted-kv-dir = "/tmp/sorted-kv"
+
+[mydumper]
+data-source-dir = "./data"
+
+[tidb]
+host = "127.0.0.1"
+port = 4000
+user = "root"
+password = ""
+status-port = 10080
+pd-addr = "127.0.0.1:2379"
